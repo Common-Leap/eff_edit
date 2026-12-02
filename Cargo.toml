@@ -1,24 +1,38 @@
 [package]
 name = "eff_edit"
-version.workspace = true
-edition.workspace = true
-license.workspace = true
-description = "Effect files as an editor sees them, edits recorded against them, and the edited file written back byte-exactly"
-publish = false
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.95"
+repository = "https://github.com/Common-Leap/eff_edit"
+readme = "README.md"
+description = "Opens, edits and writes Switch effect files (.eff, .ptcl), keeping every byte the edits don't touch"
 
 [dependencies]
-effect_library.workspace = true
-eff_wgpu.workspace = true
-eff_shadergen.workspace = true
-eff_attrs.workspace = true
-eff_textures.workspace = true
-anyhow.workspace = true
-serde.workspace = true
-serde_json.workspace = true
-glam.workspace = true
-image.workspace = true
-tempfile.workspace = true
-dirs.workspace = true
+effect_library = "1.1.5"
+eff_wgpu = { git = "https://github.com/Common-Leap/eff_wgpu", rev = "cfe493ec71141fc6bf26546505ffde4bbb68b89c" }
+eff_shadergen = { git = "https://github.com/Common-Leap/eff_shadergen", tag = "v0.1.0" }
+eff_attrs = { git = "https://github.com/Common-Leap/eff_attrs", tag = "v0.1.0" }
+eff_textures = { git = "https://github.com/Common-Leap/eff_textures", tag = "v0.1.0" }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+glam = "0.34.3"
+image = { version = "0.25", default-features = false, features = ["png"] }
+tempfile = "3"
+dirs = "7"
 
 [dev-dependencies]
-naga.workspace = true
+naga = { version = "30.0.2", features = ["wgsl-in"] }
+
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+[profile.dev]
+opt-level = 1
+# Line tables are enough for a backtrace; full debug info made each test binary half a gigabyte.
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"

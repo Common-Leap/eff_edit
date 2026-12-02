@@ -252,7 +252,7 @@ fn encode(format: u16, v: [f32; 4], out: &mut Vec<u8>) -> Result<()> {
             let w = n(v[0]) | n(v[1]) << 10 | n(v[2]) << 20;
             out.extend_from_slice(&w.to_le_bytes());
         }
-        _ => bail!("the model stores its vertices in a way Visionary does not know ({format:#x})"),
+        _ => bail!("the model stores its vertices in a layout that can't be read ({format:#x})"),
     }
     Ok(())
 }
@@ -346,7 +346,7 @@ fn replace(
         .get_mut(index)
         .context("the effect file has no such model")?;
     if target.vertex_buffers.len() != 1 || target.shapes.len() != 1 {
-        bail!("the model is in several pieces, which Visionary can't replace");
+        bail!("the model is in several pieces, which can't be replaced");
     }
     let buffer = &mut target.vertex_buffers[0];
     let shape = target
@@ -369,7 +369,7 @@ fn replace(
             other => other,
         };
         let size = format_size(format).with_context(|| {
-            format!("the model stores its vertices in a way Visionary does not know ({format:#x})")
+            format!("the model stores its vertices in a layout that can't be read ({format:#x})")
         })?;
         attribute.buffer_index = 0;
         attribute.offset = stride as u16;

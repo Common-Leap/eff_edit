@@ -79,7 +79,7 @@ pub(super) fn write(name: &str, model: &Model) -> Vec<u8> {
         "count": model.triangles.len() * 3, "type": "SCALAR"
     }));
     let document = json!({
-        "asset": {"version": "2.0", "generator": "Visionary"},
+        "asset": {"version": "2.0", "generator": "eff_edit"},
         "scene": 0,
         "scenes": [{"nodes": [0]}],
         "nodes": [{"mesh": 0, "name": name}],
